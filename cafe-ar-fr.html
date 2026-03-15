@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كافيه سيرسيف - قهوة جزائرية أصيلة</title>
+    <!-- Bootstrap & Fonts -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="https://up6.cc/2025/10/175992032090811.jpg">
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+            box-sizing: border-box;
+        }
+        :root {
+            --coffee-brown: #6B4423;
+            --coffee-dark: #4A2C17;
+            --coffee-light: #D2B48C;
+            --cream: #F5F5DC;
+            --gold: #DAA520;
+            --dza-green: #006C35;
+        }
+        body {
+            overflow-x: hidden;
+            direction: rtl;
+            text-align: right;
+            transition: opacity 0.2s ease;
+        }
+        /* منع القائمة عند الضغط على الزر الأيمن */
+        body {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        /* Hero section */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2061&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .btn-coffee {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4);
+            font-weight: 500;
+        }
+        .btn-coffee:hover {
+            background: var(--coffee-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(218, 165, 32, 0.6);
+        }
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.9) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: var(--coffee-dark) !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold) !important;
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+        /* زر اللغة المبدع - مدمج مع شكل الموقع */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(218, 165, 32, 0.15);
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--gold);
+            border-radius: 40px;
+            padding: 5px 5px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(218,165,32,0.3);
+        }
+        .lang-switch:hover {
+            background: rgba(218, 165, 32, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--gold);
+        }
+        .lang-option {
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+        .lang-option i {
+            font-size: 1.1rem;
+        }
+        .lang-option.active {
+            background: var(--gold);
+            color: #1a1a1a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .lang-option:not(.active) {
+            opacity: 0.8;
+        }
+        .lang-option:not(.active):hover {
+            opacity: 1;
+            background: rgba(255,255,255,0.1);
+        }
+        /* تعديل موضع القائمة مع وجود زر اللغة */
+        .navbar .container-fluid, .navbar .container {
+            position: relative;
+        }
+        .navbar-collapse {
+            flex-grow: 0;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+        }
+        .product-price {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .about-section {
+            background: linear-gradient(135deg, var(--cream) 0%, #f8f9fa 100%);
+            padding: 80px 0;
+        }
+        .services-section {
+            background: white;
+            padding: 80px 0;
+        }
+        .products-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, var(--cream) 100%);
+            padding: 80px 0;
+        }
+        .contact-section {
+            background: var(--coffee-dark);
+            color: white;
+            padding: 80px 0;
+        }
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 12px;
+            transition: color 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: var(--gold);
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .floating-coffee {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--gold);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(218, 165, 32, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .floating-coffee:hover {
+            background: var(--coffee-dark);
+            transform: scale(1.1) rotate(5deg);
+        }
+        .copyright a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        .copyright a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .lang-switch {
+                margin-right: 10px;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home"><i class="fas fa-coffee"></i> <span class="brand-text">قهوة سيرسيف</span></a>
+            <!-- زر اللغة المبدع والمطابق لشكل الموقع -->
+            <div class="lang-switch order-lg-2" id="languageToggle">
+                <span class="lang-option active" data-lang="ar"><i class="fas fa-mug-hot"></i> AR</span>
+                <span class="lang-option" data-lang="fr"><i class="fas fa-flag"></i> FR</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home" data-ar="الرئيسية" data-fr="Accueil">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-ar="حكايتنا" data-fr="Notre histoire">حكايتنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services" data-ar="خدماتنا" data-fr="Services">خدماتنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products" data-ar="المنتوجات" data-fr="Produits">المنتوجات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-ar="اتصل بنا" data-fr="Contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="hero-content animate-on-scroll">
+                        <h1 class="hero-title" data-ar="قهوة سيرسيف" data-fr="Café Circé">قهوة سيرسيف</h1>
+                        <p class="hero-subtitle" data-ar="اكتشف النكهة الجزائرية الأصيلة في قهوتنا، وأجواء دافئة ترحب بيك في وسط مدينة غرداية" data-fr="Découvrez la saveur algérienne authentique de notre café, une ambiance chaleureuse vous accueille au centre de Ghardaïa">اكتشف النكهة الجزائرية الأصيلة في قهوتنا، وأجواء دافئة ترحب بيك في وسط مدينة غرداية</p>
+                        <a href="#products" class="btn btn-coffee" data-ar="شوف منتوجاتنا" data-fr="Voir nos produits">شوف منتوجاتنا</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-on-scroll order-lg-2">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="داخل مقهى سيرسيف" class="img-fluid rounded shadow-lg">
+                </div>
+                <div class="col-lg-6 animate-on-scroll order-lg-1">
+                    <h2 class="section-title text-start" data-ar="حكايتنا" data-fr="Notre histoire">حكايتنا</h2>
+                    <p class="lead" data-ar="سيرسيف تولد من شغف فن القهوة والضيافة الجزائرية التقليدية." data-fr="Circé est née de la passion pour l'art du café et l'hospitalité algérienne traditionnelle.">سيرسيف تولد من شغف فن القهوة والضيافة الجزائرية التقليدية.</p>
+                    <p data-ar="منذ الافتتاح، حنا نديرو كل جهد باش كل كاس قهوة تحكي قصة، وكل زبون يولي جزء من العائلة. القهوة ديالنا محمصة بالحب، والخدمة ديالنا تعكس قيم الترحيب والكرم تاع الصحراء الجزائرية." data-fr="Depuis l'ouverture, nous mettons tout en œuvre pour que chaque tasse de café raconte une histoire, et chaque client devienne un membre de la famille. Notre café est torréfié avec amour, et notre service reflète les valeurs d'accueil et de générosité du désert algérien.">منذ الافتتاح، حنا نديرو كل جهد باش كل كاس قهوة تحكي قصة، وكل زبون يولي جزء من العائلة. القهوة ديالنا محمصة بالحب، والخدمة ديالنا تعكس قيم الترحيب والكرم تاع الصحراء الجزائرية.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-award text-warning me-2"></i><span data-ar="جودة أولى" data-fr="Qualité premium">جودة أولى</span></h5>
+                            <p data-ar="حبوب مختارة بعناية من أفضل المزارع" data-fr="Grains soigneusement sélectionnés des meilleures plantations">حبوب مختارة بعناية من أفضل المزارع</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-heart text-warning me-2"></i><span data-ar="مصنوع بالحب" data-fr="Fait avec amour">مصنوع بالحب</span></h5>
+                            <p data-ar="كل كاس تحضيرها بشغف على الطريقة الجزائرية" data-fr="Chaque tasse est préparée avec passion à la manière algérienne">كل كاس تحضيرها بشغف على الطريقة الجزائرية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-ar="الخدمات ديالنا" data-fr="Nos services">الخدمات ديالنا</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-coffee"></i></div>
+                        <h4 data-ar="قهوة تقليدية" data-fr="Café traditionnel">قهوة تقليدية</h4>
+                        <p data-ar="تحميص حرفي لأجود الحبوب من مزارع اليمن وإفريقيا، باش تاخد الطعم الأصيل." data-fr="Torréfaction artisanale des meilleurs grains du Yémen et d'Afrique, pour une saveur authentique.">تحميص حرفي لأجود الحبوب من مزارع اليمن وإفريقيا، باش تاخد الطعم الأصيل.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-birthday-cake"></i></div>
+                        <h4 data-ar="حلويات ومرطبات" data-fr="Pâtisseries et douceurs">حلويات ومرطبات</h4>
+                        <p data-ar="كوك وأ sweets جزائرية، مقروط ولقيمات، كامل تحضير نهارية في دارنا." data-fr="Gâteaux et douceurs algériens, makrout, lokma, tout est préparé maison chaque jour.">كوك وأ sweets جزائرية، مقروط ولقيمات، كامل تحضير نهارية في دارنا.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-users"></i></div>
+                        <h4 data-ar="فضاء للشغل والاجتماعات" data-fr="Espace travail et réunions">فضاء للشغل والاجتماعات</h4>
+                        <p data-ar="مكان مريح بوايفي مجاني، تنجم تشتغل أو تجتمع مع صحابك." data-fr="Espace confortable avec Wi-Fi gratuit, pour travailler ou se réunir entre amis.">مكان مريح بوايفي مجاني، تنجم تشتغل أو تجتمع مع صحابك.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <h4 data-ar="توصيل سريع" data-fr="Livraison rapide">توصيل سريع</h4>
+                        <p data-ar="نوصلو ليك القهوة والحلويات للدار أو للمكتب في اقرب وقت." data-fr="Nous livrons café et pâtisseries à domicile ou au bureau rapidement.">نوصلو ليك القهوة والحلويات للدار أو للمكتب في اقرب وقت.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h4 data-ar="مناسبات خاصة" data-fr="Événements privés">مناسبات خاصة</h4>
+                        <p data-ar="ننظمو لك حفلات خاصة، اجتماعات عمل، وأعياد ميلاد في قهوتنا." data-fr="Organisation de fêtes privées, réunions d'affaires et anniversaires dans notre café.">ننظمو لك حفلات خاصة، اجتماعات عمل، وأعياد ميلاد في قهوتنا.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4 data-ar="دروس باريستا" data-fr="Cours de barista">دروس باريستا</h4>
+                        <p data-ar="تعلم فن تحضير القهوة مع الباريستا المحترفين في دورات مخصصة." data-fr="Apprenez l'art du café avec nos baristas professionnels lors de cours dédiés.">تعلم فن تحضير القهوة مع الباريستا المحترفين في دورات مخصصة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll" data-ar="منتوجاتنا" data-fr="Nos produits">منتوجاتنا</h2>
+            <div class="row g-4">
+                <!-- المنتوجات -->
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="card product-card">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top product-img" alt="اسبريسو">
+                        <div class="card-body">
+                            <h5 class="card-title" data-ar="اسبريسو كلاسيك" data-fr="Espresso classique">اسبريسو كلاسيك</h5>
+                            <p class="card-text" data-ar="اسبريسو غني وقوي، محضر من حبوبنا المميزة محمصة تمام." data-fr="Espresso riche et puissant, préparé à partir de nos grains signatures parfaitement torréfiés.">اسبريسو غني وقوي، محضر من حبوبنا المميزة محمصة تمام.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">250 دج</span>
+                                <button class="btn btn-coffee btn-sm commander-btn" data-ar="طلب" data-fr="Commander">طلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="card product-card">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top product-img" alt="كابوتشينو">
+                        <div class="card-body">
+                            <h5 class="card-title" data-ar="كابوتشينو سيرسيف" data-fr="Cappuccino Circé">كابوتشينو سيرسيف</h5>
+                            <p class="card-text" data-ar="كابوتشينو مميز مع رغوة حليب ناعمة ورشة قرفة." data-fr="Cappuccino signature avec une mousse de lait onctueuse et une pincée de cannelle.">كابوتشينو مميز مع رغوة حليب ناعمة ورشة قرفة.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">350 دج</span>
+                                <button class="btn btn-coffee btn-sm commander-btn" data-ar="طلب" data-fr="Commander">طلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="card product-card">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top product-img" alt="لاتيه فاني">
+                        <div class="card-body">
+                            <h5 class="card-title" data-ar="لاتيه فاني" data-fr="Latte vanille">لاتيه فاني</h5>
+                            <p class="card-text" data-ar="لاتيه كريمي مع نكهة الفانيليا الطبيعية من مدغشقر." data-fr="Latte crémeux à la vanille naturelle de Madagascar.">لاتيه كريمي مع نكهة الفانيليا الطبيعية من مدغشقر.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">400 دج</span>
+                                <button class="btn btn-coffee btn-sm commander-btn" data-ar="طلب" data-fr="Commander">طلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="card product-card">
+                        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top product-img" alt="كرواسان">
+                        <div class="card-body">
+                            <h5 class="card-title" data-ar="كرواسان تقليدي" data-fr="Croissant traditionnel">كرواسان تقليدي</h5>
+                            <p class="card-text" data-ar="كرواسان فرنسي مقرمش من برة وناعم من جوة، على حساب الأصول." data-fr="Croissant français croustillant à l'extérieur et moelleux à l'intérieur, fait selon les règles de l'art.">كرواسان فرنسي مقرمش من برة وناعم من جوة، على حساب الأصول.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">180 دج</span>
+                                <button class="btn btn-coffee btn-sm commander-btn" data-ar="طلب" data-fr="Commander">طلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="card product-card">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top product-img" alt="مافين توت">
+                        <div class="card-body">
+                            <h5 class="card-title" data-ar="مافين توت أزرق" data-fr="Muffin aux myrtilles">مافين توت أزرق</h5>
+                            <p class="card-text" data-ar="مافين هش بالتوت الطازج، مكمل مثالي لقهوتك الصباحية." data-fr="Muffin moelleux aux myrtilles fraîches, parfait pour accompagner votre café matinal.">مافين هش بالتوت الطازج، مكمل مثالي لقهوتك الصباحية.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">220 دج</span>
+                                <button class="btn btn-coffee btn-sm commander-btn" data-ar="طلب" data-fr="Commander">طلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="card product-card">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="card-img-top product-img" alt="شاي نعناع">
+                        <div class="card-body">
+                            <h5 class="card-title" data-ar="شاي بالنعناع" data-fr="Thé à la menthe">شاي بالنعناع</h5>
+                            <p class="card-text" data-ar="شاي أخضر مغربي تقليدي بالنعناع الطازج، محضر بالطريقة الصحراوية." data-fr="Thé vert marocain traditionnel à la menthe fraîche, préparé à la manière saharienne.">شاي أخضر مغربي تقليدي بالنعناع الطازج، محضر بالطريقة الصحراوية.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">200 دج</span>
+                                <button class="btn btn-coffee btn-sm commander-btn" data-ar="طلب" data-fr="Commander">طلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center animate-on-scroll">
+                    <h2 class="section-title text-white" data-ar="تواصل معانا" data-fr="Contactez-nous">تواصل معانا</h2>
+                    <p class="lead mb-5" data-ar="تعال زورنا أو اتصل بينا على خاطر أي استفسار" data-fr="Venez nous rendre visite ou appelez-nous pour toute question">تعال زورنا أو اتصل بينا على خاطر أي استفسار</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4 animate-on-scroll">
+                    <div class="text-center">
+                        <div class="service-icon text-white"><i class="fas fa-map-marker-alt"></i></div>
+                        <h5 data-ar="العنوان" data-fr="Adresse">العنوان</h5>
+                        <p data-ar="ولاية غرداية، وسط المدينة، الجزائر" data-fr="Wilaya de Ghardaïa, centre-ville, Algérie">ولاية غرداية، وسط المدينة، الجزائر</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 animate-on-scroll">
+                    <div class="text-center">
+                        <div class="service-icon text-white"><i class="fas fa-phone"></i></div>
+                        <h5 data-ar="رقم الهاتف" data-fr="Téléphone">رقم الهاتف</h5>
+                        <p dir="ltr">+213 550 70 61 91</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 animate-on-scroll">
+                    <div class="text-center">
+                        <div class="service-icon text-white"><i class="fas fa-clock"></i></div>
+                        <h5 data-ar="مواقيت العمل" data-fr="Horaires">مواقيت العمل</h5>
+                        <p data-ar="من السبت الى الخميس: 07:00 - 20:00 بدون انقطاع إن شاء الله" data-fr="Samedi à jeudi : 07h00 - 20h00 sans interruption">من السبت الى الخميس: 07:00 - 20:00 بدون انقطاع إن شاء الله</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <h5><i class="fas fa-coffee"></i> <span data-ar="قهوة سيرسيف" data-fr="Café Circé">قهوة سيرسيف</span></h5>
+                    <p data-ar="قهوة جزائرية أصيلة في أجواء دافئة وترحيب صحراوي." data-fr="Café algérien authentique dans une ambiance chaleureuse et un accueil saharien.">قهوة جزائرية أصيلة في أجواء دافئة وترحيب صحراوي.</p>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <h5 data-ar="روابط سريعة" data-fr="Liens rapides">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-light" data-ar="الرئيسية" data-fr="Accueil">الرئيسية</a></li>
+                        <li><a href="#about" class="text-light" data-ar="حكايتنا" data-fr="Notre histoire">حكايتنا</a></li>
+                        <li><a href="#services" class="text-light" data-ar="خدماتنا" data-fr="Services">خدماتنا</a></li>
+                        <li><a href="#products" class="text-light" data-ar="منتوجاتنا" data-fr="Produits">منتوجاتنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <h5 data-ar="تابعنا" data-fr="Suivez-nous">تابعنا</h5>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/abdelhakem.amine/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/amineabdelhakem?igsh=MWtoMnFtNW1ieHdlcQ=="><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/lamine-abdelhakem-6a78a03aa/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/Abdelhakemlamine" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://wa.me/+213550706191"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center copyright">
+                <p><span data-ar="جميع الحقوق محفوظة" data-fr="Tous droits réservés">جميع الحقوق محفوظة</span> <a href="https://www.abdelhakem-lamine.com" id="hakemLink" onclick="window.open('https://www.abdelhakem-lamine.com', '_blank'); return false;">عبد الحاكم الأمين</a> © 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Coffee Button -->
+    <div class="floating-coffee" onclick="scrollToTop()">
+        <i class="fas fa-coffee"></i>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // منع كليك اليمين
+        document.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('animated'); });
+        }, observerOptions);
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        // Commander buttons -> open contact page
+        document.querySelectorAll('.commander-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open('https://www.abdelhakem-lamine.com/contact/index.php', '_blank');
+            });
+        });
+
+        // رابط المحفوظات
+        document.getElementById('hakemLink')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open('https://www.abdelhakem-lamine.com', '_blank');
+        });
+
+        // منطق تغيير اللغة (AR / FR) بشكل إبداعي ومتطابق مع الشكل
+        const langToggle = document.getElementById('languageToggle');
+        const langOptions = document.querySelectorAll('.lang-option');
+        let currentLang = 'ar'; // اللغة الافتراضية
+
+        // جميع العناصر التي تحمل بيانات نصية للغتين
+        function translatePage(lang) {
+            // تحديث النصوص في كل العناصر التي تحمل data-ar و data-fr
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if (lang === 'ar') {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+                        el.value = el.getAttribute('data-ar');
+                    } else {
+                        el.innerText = el.getAttribute('data-ar');
+                    }
+                } else {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+                        el.value = el.getAttribute('data-fr');
+                    } else {
+                        el.innerText = el.getAttribute('data-fr');
+                    }
+                }
+            });
+
+            // تحديث brand text بشكل منفصل (موجود داخل <span>)
+            const brandSpan = document.querySelector('.brand-text');
+            if (brandSpan) {
+                brandSpan.innerText = (lang === 'ar') ? 'قهوة سيرسيف' : 'Café Circé';
+            }
+
+            // تغيير الاتجاه RTL/LTR للغة
+            if (lang === 'ar') {
+                document.body.style.direction = 'rtl';
+                document.body.style.textAlign = 'right';
+            } else {
+                document.body.style.direction = 'ltr';
+                document.body.style.textAlign = 'left';
+            }
+
+            // تحديث كلاس active على زر اللغة
+            langOptions.forEach(opt => {
+                if (opt.dataset.lang === lang) {
+                    opt.classList.add('active');
+                } else {
+                    opt.classList.remove('active');
+                }
+            });
+
+            currentLang = lang;
+        }
+
+        // إضافة مستمعي النقر لخيارات اللغة
+        langOptions.forEach(opt => {
+            opt.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const lang = this.dataset.lang;
+                translatePage(lang);
+            });
+        });
+
+        // عند تحميل الصفحة نضمن العربية
+        window.addEventListener('load', () => {
+            translatePage('ar');
+            // خفوت ظهور سلس
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.3s';
+            setTimeout(() => document.body.style.opacity = '1', 50);
+        });
+    </script>
+</body>
+</html>
